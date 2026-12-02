@@ -236,4 +236,14 @@ for old, new in REDIRECTS.items():
         f'<meta http-equiv="refresh" content="0; url={target}"></head>'
         f'<body><p>This page has moved. <a href="{target}">Continue to LydiaRx</a>.</p></body></html>\n')
 
+# ---- sitemap and robots.txt -------------------------------------------
+SITE_URL = "https://www.lydiarx.com/"
+urls = "".join(
+    f"  <url><loc>{SITE_URL}{'' if p == 'home' else FILE[p]}</loc></url>\n" for p in PAGES)
+open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+open(os.path.join(out, "robots.txt"), "w", encoding="utf-8").write(
+    "User-agent: *\nDisallow:\n\nSitemap: " + SITE_URL + "sitemap.xml\n")
+
 print("pages:", len(soup.select("section.page")), "images:", len(seen))
