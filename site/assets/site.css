@@ -1,7 +1,8 @@
 /* LydiaRx site styles, derived from the website v3 prototype */
-:root{ --lav:#8C84C8; --navy:#0D2438; --teal:#1F6F78; --lteal:#7CCBD2; --mist:#EEF4F5; --line:#C9D5D9; --ink:#1B262E; --grey:#5B6B74; --bg:#FFFFFF; --gate:#8A4B00; --gate-bg:#FFF4E5; box-sizing:border-box; }
+:root{ color-scheme:light dark; --lav:#8C84C8; --navy:#0D2438; --teal:#1F6F78; --lteal:#7CCBD2; --mist:#EEF4F5; --line:#C9D5D9; --ink:#1B262E; --grey:#5B6B74; --bg:#FFFFFF; --gate:#8A4B00; --gate-bg:#FFF4E5; box-sizing:border-box; }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --lav:#B8B0EC; --navy:#E3ECF1; --teal:#7CCBD2; --mist:#132B3A; --line:#2F4855; --ink:#E6EEF2; --grey:#A9B8C0; --bg:#0B1A24; --gate:#F3B76A; --gate-bg:#2A2110; } }
-:root[data-theme="dark"]{ --lav:#B8B0EC; --navy:#E3ECF1; --teal:#7CCBD2; --mist:#132B3A; --line:#2F4855; --ink:#E6EEF2; --grey:#A9B8C0; --bg:#0B1A24; --gate:#F3B76A; --gate-bg:#2A2110; }
+:root[data-theme="light"]{ color-scheme:light; }
+:root[data-theme="dark"]{ color-scheme:dark; --lav:#B8B0EC; --navy:#E3ECF1; --teal:#7CCBD2; --mist:#132B3A; --line:#2F4855; --ink:#E6EEF2; --grey:#A9B8C0; --bg:#0B1A24; --gate:#F3B76A; --gate-bg:#2A2110; }
 *,*::before,*::after{ box-sizing:inherit; }
 html,body{ margin:0; background:var(--bg); color:var(--ink); }
 body{ font-family:"Liberation Sans",Arial,Helvetica,sans-serif; font-size:15px; line-height:1.55; }
