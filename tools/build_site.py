@@ -8,6 +8,8 @@ from bs4 import BeautifulSoup, Comment
 src, out = sys.argv[1], sys.argv[2]
 soup = BeautifulSoup(open(src, encoding="utf-8").read(), "html.parser")
 
+SITE_URL = "https://www.lydiarx.com/"
+
 PAGES = ["home", "programmes", "pakistan", "questions", "platform", "governance",
          "research", "about", "people", "news", "contact"]
 FILE = {p: ("index.html" if p == "home" else f"{p}.html") for p in PAGES}
@@ -168,6 +170,7 @@ for sec in soup.select("section.page"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{TITLES[pid]}</title>
+<link rel="canonical" href="{SITE_URL}{'' if pid == 'home' else FILE[pid]}">
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="assets/site.css">
 {ICONS}{TURNSTILE_HEAD if (pid == "contact" and FORM_SITEKEY) else ""}</head>
@@ -193,6 +196,7 @@ for name in ("privacy-policy", "terms-of-service", "modern-slavery"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | LydiaRx</title>
+<link rel="canonical" href="{SITE_URL}{name}.html">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="assets/site.css">
 {ICONS}</head>
@@ -233,11 +237,11 @@ for old, new in REDIRECTS.items():
     open(os.path.join(out, old), "w", encoding="utf-8").write(
         f'<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8">'
         f'<meta name="robots" content="noindex"><title>LydiaRx</title>'
+        f'<link rel="canonical" href="{SITE_URL}{new}">'
         f'<meta http-equiv="refresh" content="0; url={target}"></head>'
         f'<body><p>This page has moved. <a href="{target}">Continue to LydiaRx</a>.</p></body></html>\n')
 
 # ---- sitemap and robots.txt -------------------------------------------
-SITE_URL = "https://www.lydiarx.com/"
 urls = "".join(
     f"  <url><loc>{SITE_URL}{'' if p == 'home' else FILE[p]}</loc></url>\n" for p in PAGES)
 open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(
