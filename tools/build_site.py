@@ -130,6 +130,10 @@ for img in soup.find_all("img"):
     img["loading"] = "lazy"
 
 # ---- links: hash routes -> files ---------------------------------------
+def page_link(pid):
+    # Link the home page as "./" so Google sees one address for it, not index.html too
+    return "./" if pid == "home" else FILE[pid]
+
 def fix(href):
     if not href or not href.startswith("#"):
         return href
@@ -138,9 +142,9 @@ def fix(href):
         return href
     first = parts[0]
     if first in FILE:
-        return FILE[first] + ("#" + parts[1] if len(parts) > 1 else "")
+        return page_link(first) + ("#" + parts[1] if len(parts) > 1 else "")
     if first in anchor_page:
-        return FILE[anchor_page[first]] + "#" + first
+        return page_link(anchor_page[first]) + "#" + first
     return href
 
 for a in soup.find_all("a"):
