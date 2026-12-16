@@ -14,18 +14,39 @@ PAGES = ["home", "programmes", "pakistan", "questions", "platform", "governance"
          "research", "about", "people", "news", "contact"]
 FILE = {p: ("index.html" if p == "home" else f"{p}.html") for p in PAGES}
 TITLES = {
-    "home": "LydiaRx | Sovereign genomics, delivered",
-    "programmes": "Programmes in motion | LydiaRx",
+    "home": "LydiaRx Genomics | Sovereign genomics, delivered",
+    "programmes": "National genome programmes in motion | LydiaRx",
     "pakistan": "Pakistan National Genome Programme | LydiaRx",
-    "questions": "Questions governments ask | LydiaRx",
-    "platform": "Platform | LydiaRx",
-    "governance": "Governance | LydiaRx",
-    "research": "Research access | LydiaRx",
-    "about": "About | LydiaRx",
-    "people": "The people | LydiaRx",
-    "news": "News | LydiaRx",
-    "contact": "Contact | LydiaRx",
+    "questions": "Questions governments ask about national genomics | LydiaRx",
+    "platform": "Sovereign genomics platform: compute-to-data | LydiaRx",
+    "governance": "Genomic data governance and consent | LydiaRx",
+    "research": "Governed research access to genomic data | LydiaRx",
+    "about": "About LydiaRx Genomics | Sovereign population genomics",
+    "people": "Leadership and independent oversight | LydiaRx",
+    "news": "News | LydiaRx Genomics",
+    "contact": "Contact LydiaRx | Request a briefing",
 }
+# One search-result description per page
+DESCS = {
+    "home": "LydiaRx Genomics builds sovereign national genome programmes: in-country sequencing, secure data, published governance and trained teams. No genome leaves.",
+    "programmes": "How LydiaRx genome programmes work: a privately financed long-read pilot, a national pangenome built in-country, and a lab and team that stay.",
+    "pakistan": "A proposed one-million-genome programme for Pakistan, owned by the State, starting with a 400-genome pilot and the first Pakistani pangenome.",
+    "questions": "Straight answers for governments on national genome programmes: who owns the data, what stays after the pilot and how researchers get access.",
+    "platform": "Analysis comes to the data. Atlas, Prism and Phylax keep raw genomes on in-country infrastructure and answer researchers' questions without the data moving.",
+    "governance": "The Sovereignty and Trust Charter: independent, nationally led genomic data governance, drafted to CIOMS, Helsinki, UNESCO and GA4GH standards.",
+    "research": "In-country, purpose-bound access to South Asian and Eurasian cohorts for target validation and discovery. Partners get answers without the data moving.",
+    "about": "LydiaRx exists so countries can build population genomics programmes they own: secure, in-country and governed by their own people.",
+    "people": "Meet the LydiaRx team behind The 100,000 Genomes Project, Our Future Health, major sequencing partnerships and US$1 billion pharma programmes.",
+    "news": "News and announcements from LydiaRx, including progress on the Pakistan National Genome Programme.",
+    "contact": "Request a briefing with a LydiaRx founder. Governments, funders, pharmaceutical companies, researchers and press: we reply within two working days.",
+}
+ORG_JSONLD = """<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"LydiaRx","legalName":"LydiaRx Ltd","alternateName":["LydiaRx Genomics","Lydia Rx"],"url":"https://www.lydiarx.com/","logo":"https://www.lydiarx.com/assets/512.png","description":"LydiaRx builds sovereign national genome programmes inside the country that owns them.","address":{"@type":"PostalAddress","streetAddress":"21 Church Hill","addressLocality":"London","postalCode":"E17 3AD","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/company/lydiarx/"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"LydiaRx","alternateName":"LydiaRx Genomics","url":"https://www.lydiarx.com/"}
+</script>
+"""
 # Which page each in-page anchor lives on
 anchor_page = {}
 for sec in soup.select("section.page"):
@@ -175,7 +196,14 @@ for sec in soup.select("section.page"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{TITLES[pid]}</title>
 <link rel="canonical" href="{SITE_URL}{'' if pid == 'home' else FILE[pid]}">
-<meta name="description" content="{desc}">
+<meta name="description" content="{DESCS.get(pid, desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LydiaRx">
+<meta property="og:title" content="{TITLES[pid]}">
+<meta property="og:description" content="{DESCS.get(pid, desc)}">
+<meta property="og:url" content="{SITE_URL}{'' if pid == 'home' else FILE[pid]}">
+<meta property="og:image" content="{SITE_URL}assets/512.png">
+{ORG_JSONLD if pid == 'home' else ''}
 <link rel="stylesheet" href="assets/site.css">
 {ICONS}{TURNSTILE_HEAD if (pid == "contact" and FORM_SITEKEY) else ""}</head>
 <body id="{pid}">
