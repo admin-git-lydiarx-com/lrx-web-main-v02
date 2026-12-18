@@ -214,6 +214,11 @@ for sec in soup.select("section.page"):
     open(os.path.join(out, FILE[pid]), "w", encoding="utf-8").write(html)
 
 # ---- legal pages (content carried over from the previous site) --------
+LEGAL_DESCS = {
+    "privacy-policy": "How LydiaRx Ltd collects, uses and protects personal information, including details sent through our contact form.",
+    "terms-of-service": "The terms that apply when you use the LydiaRx website.",
+    "modern-slavery": "LydiaRx Ltd's statement on preventing modern slavery and human trafficking in our business and supply chains.",
+}
 LEGAL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "legal")
 first = BeautifulSoup(open(os.path.join(out, "news.html"), encoding="utf-8").read(), "html.parser")
 header, footer = str(first.header), str(first.footer)
@@ -228,6 +233,7 @@ for name in ("privacy-policy", "terms-of-service", "modern-slavery"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | LydiaRx</title>
+<meta name="description" content="{LEGAL_DESCS[name]}">
 <link rel="canonical" href="{SITE_URL}{name}.html">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="assets/site.css">
