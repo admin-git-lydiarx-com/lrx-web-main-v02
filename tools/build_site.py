@@ -173,9 +173,9 @@ for a in soup.find_all("a"):
         a["href"] = fix(a["href"])
 
 ICONS = ('<meta name="color-scheme" content="light dark">\n'
-         '<link rel="icon" href="assets/favicon.ico" sizes="any">\n'
-         '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">\n'
-         '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">\n'
+         '<link rel="icon" href="assets/favicon.ico?v=2" sizes="any">\n'
+         '<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">\n'
+         '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">\n'
          '<meta name="theme-color" content="#0D2438">\n'
          '<link rel="manifest" href="site.webmanifest">\n'
          '<!-- Cloudflare Web Analytics -->'
