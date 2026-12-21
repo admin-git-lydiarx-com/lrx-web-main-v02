@@ -174,6 +174,7 @@ for a in soup.find_all("a"):
 
 ICONS = ('<meta name="color-scheme" content="light dark">\n'
          '<link rel="icon" href="assets/favicon.ico?v=2" sizes="any">\n'
+         '<link rel="icon" href="assets/favicon-96x96.png?v=2" type="image/png" sizes="96x96">\n'
          '<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">\n'
          '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">\n'
          '<meta name="theme-color" content="#0D2438">\n'
